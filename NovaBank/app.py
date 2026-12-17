@@ -2,7 +2,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-
+from pathlib import Path
 # =========================
 # 1. CẤU HÌNH TRANG
 # =========================
@@ -17,7 +17,7 @@ st.set_page_config(
 # =========================
 @st.cache_data
 def load_data():
-    df = pd.read_csv("data/loan_approval_dataset.csv")
+    df = pd.read_csv(Path(__file__).parent / "data" / "loan_approval_dataset.csv")
     df.columns = df.columns.str.strip()
 
     for col in df.select_dtypes(include="object").columns:
